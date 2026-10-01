@@ -1,0 +1,53 @@
+// The legend straddles the fieldset's top border, so the border line sits at
+// half the legend's height from the top of the node.
+$label-height: 16px;
+
+.node {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  &:not(:first-child) {
+    margin-top: 18px;
+
+    .stepLabel {
+      position: relative;
+    }
+
+    .stepLabel:before {
+      content: "";
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 16px;
+      border-left: 1px solid var(--border-hairline);
+      left: 8px;
+      top: -18px;
+    }
+  }
+}
+
+.stepContent {
+  margin: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  background: var(--surface-1);
+  padding: 8px 12px 12px;
+}
+
+.stepLabel {
+  padding: 0 6px;
+  margin-left: 4px;
+  font-size: 13px;
+  line-height: $label-height;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.node .removeButton {
+  position: absolute;
+  top: calc($label-height / 2);
+  right: 12px;
+  transform: translateY(-50%);
+  background: var(--surface-1);
+}

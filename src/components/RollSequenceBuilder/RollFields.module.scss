@@ -1,0 +1,37 @@
+.checkFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.critOptionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkboxBox {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  background: var(--surface-1);
+}
+
+.checkbox[data-selected] .checkboxBox {
+  background: var(--series-1);
+  border-color: var(--series-1);
+}

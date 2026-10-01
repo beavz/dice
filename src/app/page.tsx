@@ -1,41 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "react-aria-components";
-import RollCard from "./RollCard";
-import ComparisonChart from "./ComparisonChart";
-import { createRoll, EMPTY_COUNTS, type Roll } from "./roll";
+import { Button } from "@/components/core/Button";
+import { ComparisonSection } from "@/components/ComparisonSection";
+import { RollSection } from "@/components/RollSection";
+import { type RollSequence } from "@/lib/rollSequence";
 import styles from "./page.module.scss";
 
-export default function Home() {
-  const [rolls, setRolls] = useState<Roll[]>([createRoll()]);
+export function createRoll(): RollSequence {
+  return {
+    initialRoll: { type: "basic", args: { die: 20 } },
+    steps: [],
+  };
+}
 
-  function updateRoll(updated: Roll) {
+export default function Home() {
+  const [rolls, setRolls] = useState<RollSequence[]>([createRoll()]);
+
+  function updateRoll(index: number, updated: RollSequence) {
     setRolls((current) =>
-      current.map((roll) => (roll.id === updated.id ? updated : roll)),
+      current.map((roll, i) => (i === index ? updated : roll)),
     );
   }
 
   function addRoll() {
-    setRolls((current) => [...current, createRoll(EMPTY_COUNTS)]);
+    setRolls((current) => [...current, createRoll()]);
   }
 
-  function duplicateRoll(id: string) {
-    setRolls((current) => {
-      const index = current.findIndex((roll) => roll.id === id);
-      if (index === -1) return current;
-
-      const duplicate = { ...current[index], id: crypto.randomUUID() };
-      return [
-        ...current.slice(0, index + 1),
-        duplicate,
-        ...current.slice(index + 1),
-      ];
-    });
+  function duplicateRoll(index: number) {
+    setRolls((current) => [
+      ...current.slice(0, index + 1),
+      current[index],
+      ...current.slice(index + 1),
+    ]);
   }
 
-  function removeRoll(id: string) {
-    setRolls((current) => current.filter((roll) => roll.id !== id));
+  function removeRoll(index: number) {
+    setRolls((current) => current.filter((_, i) => i !== index));
   }
 
   return (
@@ -46,22 +47,20 @@ export default function Home() {
       </p>
 
       {rolls.map((roll, index) => (
-        <RollCard
-          key={roll.id}
+        <RollSection
+          key={index}
           index={index}
           roll={roll}
-          onChange={updateRoll}
-          onDuplicate={() => duplicateRoll(roll.id)}
-          onRemove={() => removeRoll(roll.id)}
+          onChange={(updated) => updateRoll(index, updated)}
+          onDuplicate={() => duplicateRoll(index)}
+          onRemove={() => removeRoll(index)}
           canRemove={rolls.length > 1}
         />
       ))}
 
-      <Button className={styles.addRoll} onPress={addRoll}>
-        Add roll
-      </Button>
+      <Button onPress={addRoll}>Add roll</Button>
 
-      {rolls.length > 1 && <ComparisonChart rolls={rolls} />}
+      {rolls.length > 1 && <ComparisonSection rolls={rolls} />}
     </main>
   );
 }

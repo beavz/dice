@@ -1,0 +1,1 @@
+export { CategoricalComparisonChart } from "./CategoricalComparisonChart";

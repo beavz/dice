@@ -1,0 +1,29 @@
+.andBranch {
+  margin-left: 24px;
+  border-left: 1px solid var(--border-hairline);
+  padding: 20px 0 28px 20px;
+  position: relative;
+}
+
+.conditionalBranch {
+  margin-left: 24px;
+  border-left: 1px solid var(--border-hairline);
+  padding: 28px 0 28px 20px;
+  position: relative;
+}
+
+.addPath {
+  margin-top: 18px;
+  position: relative;
+
+  &:before {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 18px;
+    border-left: 1px solid var(--border-hairline);
+    left: 24px;
+    top: -18px;
+  }
+}

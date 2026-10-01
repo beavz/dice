@@ -1,0 +1,1 @@
+export { WizardHatIcon } from "./WizardHatIcon";
