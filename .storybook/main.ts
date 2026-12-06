@@ -6,6 +6,8 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-themes",
+    // serves an MCP server at /mcp so AI agents can look up components and stories
+    "@storybook/addon-mcp",
   ],
   framework: "@storybook/nextjs-vite",
 });
