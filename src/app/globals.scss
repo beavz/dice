@@ -37,7 +37,7 @@ $purple-dark: #a06fe0;
 $cyan-dark: #5fc2e0;
 $periwinkle-dark: #7f8ff0;
 
-:root {
+@mixin light-theme {
   color-scheme: light;
   --surface-1: #{$white-smoke};
   --page-plane: #{$linen};
@@ -58,27 +58,41 @@ $periwinkle-dark: #7f8ff0;
   --border-hairline: rgba(11, 11, 11, 0.1);
 }
 
+@mixin dark-theme {
+  color-scheme: dark;
+  --surface-1: #{$charcoal};
+  --page-plane: #{$true-black};
+  --text-primary: #{$white};
+  --text-secondary: #{$ash-gray};
+  --text-muted: #{$dusty-gray};
+  --gridline: #{$graphite};
+  --baseline: #{$iron-gray};
+  --series-1: #{$sky-blue-dark};
+  --series-2: #{$green-dark};
+  --series-3: #{$lavender};
+  --series-4: #{$teal-dark};
+  --series-5: #{$cyan-dark};
+  --series-6: #{$purple-dark};
+  --series-7: #{$indigo-dark};
+  --series-8: #{$periwinkle-dark};
+  --critical: #{$crimson};
+  --border-hairline: rgba(255, 255, 255, 0.1);
+}
+
+// follow the OS setting by default; a data-theme attribute on the root
+// element (set by Storybook's theme switcher) overrides it
+:root {
+  @include light-theme;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface-1: #{$charcoal};
-    --page-plane: #{$true-black};
-    --text-primary: #{$white};
-    --text-secondary: #{$ash-gray};
-    --text-muted: #{$dusty-gray};
-    --gridline: #{$graphite};
-    --baseline: #{$iron-gray};
-    --series-1: #{$sky-blue-dark};
-    --series-2: #{$green-dark};
-    --series-3: #{$lavender};
-    --series-4: #{$teal-dark};
-    --series-5: #{$cyan-dark};
-    --series-6: #{$purple-dark};
-    --series-7: #{$indigo-dark};
-    --series-8: #{$periwinkle-dark};
-    --critical: #{$crimson};
-    --border-hairline: rgba(255, 255, 255, 0.1);
+  :root:not([data-theme="light"]) {
+    @include dark-theme;
   }
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme;
 }
 
 * {

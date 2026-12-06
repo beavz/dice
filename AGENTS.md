@@ -26,6 +26,26 @@ hidden dependency on `src/app`'s stylesheets.
 `src/app/*.tsx` files (page-level components) are not held to this rule; they
 may keep using their colocated `page.module.scss`-style files as before.
 
+# Storybook stories
+
+Components in `src/components/` get a colocated `ComponentName.stories.tsx`
+next to `ComponentName.tsx`. Stories use the CSF Next format: import
+`preview` from `#.storybook/preview`, create the meta with `preview.meta()`,
+and each story with `meta.story()`. Use `fn()` from `storybook/test` for
+callback props. For controlled inputs, add a `render` that calls `useArgs()`
+from `storybook/preview-api` and updates the `value` arg in `onChange`, so the
+story stays interactive.
+
+Every prop in a story's docs table must have a category, set in the meta's
+`argTypes` (Storybook's server-side docgen ignores preview argTypes
+enhancers, so this can't be done globally). For props inherited from
+react-aria and other generic props, spread
+`categorize<ComponentProps<typeof Component>>(...propNames)` from
+`#.storybook/argCategories`. It picks the category from the prop name (Event
+handlers, ARIA, State, Form, Behavior, Appearance, Advanced) and throws if no
+rule matches. Set the component's own props explicitly, using Content,
+Appearance, Value, Validation, or Data.
+
 # Checks
 
 ensure that code typechecks, lints, and is properly formatted before committing.
