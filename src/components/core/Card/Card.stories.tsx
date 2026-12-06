@@ -9,8 +9,9 @@ const meta = preview.meta({
     children: <p>Card content goes here.</p>,
   },
   argTypes: {
-    title: { control: "text" },
-    children: { control: false },
+    title: { control: "text", table: { category: "Content" } },
+    children: { control: false, table: { category: "Content" } },
+    className: { table: { category: "Appearance" } },
   },
 });
 

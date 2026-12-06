@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import preview from "#.storybook/preview";
+import { categorize } from "#.storybook/argCategories";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 import { SelectField } from "./SelectField";
@@ -16,6 +18,12 @@ const meta = preview.meta({
       { value: "criticalFailure", label: "Critical failure" },
     ],
     onChange: fn(),
+  },
+  argTypes: {
+    ...categorize<ComponentProps<typeof SelectField>>("onChange"),
+    label: { table: { category: "Content" } },
+    value: { table: { category: "Value" } },
+    options: { table: { category: "Value" } },
   },
   // keep the field controlled: picking an option updates the `value` arg
   render: function Render(args) {

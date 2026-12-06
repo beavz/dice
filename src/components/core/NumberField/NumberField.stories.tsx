@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import preview from "#.storybook/preview";
+import { categorize } from "#.storybook/argCategories";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 import { NumberField } from "./NumberField";
@@ -12,6 +14,17 @@ const meta = preview.meta({
     minValue: 0,
     maxValue: 30,
     onChange: fn(),
+  },
+  argTypes: {
+    ...categorize<ComponentProps<typeof NumberField>>(
+      "onChange",
+      "ariaLabel",
+      "isDisabled",
+    ),
+    label: { table: { category: "Content" } },
+    value: { table: { category: "Value" } },
+    minValue: { table: { category: "Value" } },
+    maxValue: { table: { category: "Value" } },
   },
   // keep the field controlled: stepping or typing updates the `value` arg
   render: function Render(args) {

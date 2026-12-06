@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import preview from "#.storybook/preview";
+import { categorize } from "#.storybook/argCategories";
 import { fn } from "storybook/test";
 import { CloseIcon } from "@/components/icons/CloseIcon";
 import { EditIcon } from "@/components/icons/EditIcon";
@@ -9,11 +11,54 @@ const meta = preview.meta({
   component: Button,
   args: { onPress: fn(), children: "Add roll" },
   argTypes: {
+    ...categorize<ComponentProps<typeof Button>>(
+      "onPress",
+      "onPressStart",
+      "onPressEnd",
+      "onPressChange",
+      "onPressUp",
+      "onClick",
+      "onFocus",
+      "onBlur",
+      "onFocusChange",
+      "onKeyDown",
+      "onKeyUp",
+      "onHoverStart",
+      "onHoverEnd",
+      "onHoverChange",
+      "aria-label",
+      "aria-disabled",
+      "aria-expanded",
+      "aria-haspopup",
+      "aria-controls",
+      "aria-pressed",
+      "aria-current",
+      "isDisabled",
+      "isPending",
+      "type",
+      "form",
+      "formAction",
+      "formEncType",
+      "formMethod",
+      "formNoValidate",
+      "formTarget",
+      "name",
+      "autoFocus",
+      "preventFocusOnPress",
+      "style",
+      "slot",
+      "render",
+      "ref",
+    ),
+    // a button's value is submitted with its form
+    value: { table: { category: "Form" } },
     variant: {
       control: "select",
       options: ["solid", "outline", "icon", "ghost-icon", "subtle-icon"],
+      table: { category: "Appearance" },
     },
-    children: { control: "text" },
+    className: { table: { category: "Appearance" } },
+    children: { control: "text", table: { category: "Content" } },
   },
 });
 
@@ -25,8 +70,9 @@ export const Outline = meta.story({
 
 export const Disabled = meta.story({ args: { isDisabled: true } });
 
-// icon variants need an aria-label, since the icon is hidden from assistive tech
+/** icon variants need an aria-label, since the icon is hidden from assistive tech */
 export const Icon = meta.story({
+  description: "",
   args: {
     variant: "icon",
     "aria-label": "Remove",
@@ -34,6 +80,7 @@ export const Icon = meta.story({
   },
 });
 
+/** icon variants need an aria-label, since the icon is hidden from assistive tech */
 export const GhostIcon = meta.story({
   args: {
     variant: "ghost-icon",

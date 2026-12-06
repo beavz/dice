@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import preview from "#.storybook/preview";
+import { categorize } from "#.storybook/argCategories";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 import { TextField, type TextFieldProps } from "./TextField";
@@ -13,6 +15,20 @@ const meta = preview.meta({
     onChange: fn(),
     onBlur: fn(),
     onKeyDown: fn(),
+  },
+  argTypes: {
+    ...categorize<ComponentProps<typeof TextField>>(
+      "onChange",
+      "onBlur",
+      "onKeyDown",
+      "ariaLabel",
+      "ref",
+    ),
+    label: { table: { category: "Content" } },
+    placeholder: { table: { category: "Content" } },
+    value: { table: { category: "Value" } },
+    error: { table: { category: "Validation" } },
+    className: { table: { category: "Appearance" } },
   },
   // keep the field controlled: typing updates the `value` arg
   render: function Render(args) {

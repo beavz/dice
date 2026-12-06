@@ -13,10 +13,10 @@ const meta = preview.meta({
     children: <p>Section content goes here.</p>,
   },
   argTypes: {
-    heading: { control: "text" },
-    icons: { control: false },
-    actions: { control: false },
-    children: { control: false },
+    heading: { control: "text", table: { category: "Content" } },
+    icons: { control: false, table: { category: "Content" } },
+    actions: { control: false, table: { category: "Content" } },
+    children: { control: false, table: { category: "Content" } },
   },
 });
 

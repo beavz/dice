@@ -55,6 +55,7 @@
     "recharts": "^3.10.1"
   },
   "imports": {
-    "#.storybook/preview": "./.storybook/preview.tsx"
+    "#.storybook/preview": "./.storybook/preview.tsx",
+    "#.storybook/argCategories": "./.storybook/argCategories.ts"
   }
 }

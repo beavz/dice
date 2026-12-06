@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import preview from "#.storybook/preview";
+import { categorize } from "#.storybook/argCategories";
 import { fn } from "storybook/test";
 import { MenuButton } from "./MenuButton";
 
@@ -17,11 +19,14 @@ const meta = preview.meta({
     onAction: fn(),
   },
   argTypes: {
+    ...categorize<ComponentProps<typeof MenuButton>>("onAction"),
+    label: { control: "text", table: { category: "Content" } },
+    items: { table: { category: "Data" } },
     variant: {
       control: "select",
       options: ["solid", "outline", "icon", "ghost-icon", "subtle-icon"],
+      table: { category: "Appearance" },
     },
-    label: { control: "text" },
   },
 });
 
