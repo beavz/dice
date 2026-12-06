@@ -21,7 +21,7 @@ type SelectFieldProps<T extends string> = {
   label?: string;
   value: T;
   onChange: (value: T) => void;
-  options: SelectFieldOption<T>[];
+  options: Array<SelectFieldOption<T>>;
 };
 
 export function SelectField<T extends string>({
@@ -32,8 +32,10 @@ export function SelectField<T extends string>({
 }: SelectFieldProps<T>) {
   return (
     <AriaSelect
-      selectedKey={value}
-      onSelectionChange={(key) => onChange(key as T)}
+      value={value}
+      onChange={(key) => {
+        if (key !== null) onChange(key as T);
+      }}
       className={styles.select}
     >
       <Label className={styles.label}>{label}</Label>

@@ -21,7 +21,7 @@ export function PageSection({
           {icons}
           {heading}
         </h2>
-        {actions && <div className={styles.actions}>{actions}</div>}
+        {actions ? <div className={styles.actions}>{actions}</div> : null}
       </div>
       {children}
     </section>

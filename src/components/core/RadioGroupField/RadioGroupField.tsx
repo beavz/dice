@@ -2,7 +2,8 @@
 
 import {
   Label,
-  Radio,
+  RadioButton,
+  RadioField,
   RadioGroup as AriaRadioGroup,
 } from "react-aria-components";
 import styles from "./RadioGroupField.module.scss";
@@ -15,7 +16,7 @@ type RadioGroupFieldOption<T extends string> = {
 export type RadioGroupFieldProps<T extends string> = {
   label: string;
   value: T;
-  options: RadioGroupFieldOption<T>[];
+  options: Array<RadioGroupFieldOption<T>>;
   onChange: (value: T) => void;
 };
 
@@ -35,13 +36,13 @@ export function RadioGroupField<T extends string>({
       <Label className={styles.label}>{label}</Label>
       <div className={styles.row}>
         {options.map((option) => (
-          <Radio
+          <RadioField
             key={option.value}
             value={option.value}
-            className={styles.radio}
+            className={styles.field}
           >
-            {option.label}
-          </Radio>
+            <RadioButton className={styles.radio}>{option.label}</RadioButton>
+          </RadioField>
         ))}
       </div>
     </AriaRadioGroup>

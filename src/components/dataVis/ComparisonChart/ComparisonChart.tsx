@@ -28,7 +28,7 @@ type ComparisonSeries = {
 };
 
 function ComparisonTooltip({ active, payload, label }: TooltipContentProps) {
-  if (!active || !payload?.length) return null;
+  if (!active || !payload.length) return null;
 
   return (
     <div className={styles.tooltip}>
@@ -53,8 +53,8 @@ function ComparisonTooltip({ active, payload, label }: TooltipContentProps) {
 }
 
 type ComparisonChartProps = {
-  data: ComparisonPoint[];
-  series: ComparisonSeries[];
+  data: Array<ComparisonPoint>;
+  series: Array<ComparisonSeries>;
 };
 
 export function ComparisonChart({ data, series }: ComparisonChartProps) {

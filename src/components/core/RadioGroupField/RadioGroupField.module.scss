@@ -15,6 +15,10 @@
   padding: 0 0 6px;
 }
 
+.field {
+  display: flex;
+}
+
 .radio {
   display: flex;
   align-items: center;
@@ -26,13 +30,13 @@
   border: 1px solid var(--border-hairline);
   cursor: pointer;
 
-  &:first-child {
+  .field:first-child > & {
     margin-left: 0;
     border-top-left-radius: 6px;
     border-bottom-left-radius: 6px;
   }
 
-  &:last-child {
+  .field:last-child > & {
     border-top-right-radius: 6px;
     border-bottom-right-radius: 6px;
   }

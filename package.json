@@ -20,6 +20,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.8",
     "@eslint/js": "^9.39.5",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.3",

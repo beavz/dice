@@ -9,7 +9,7 @@ import {
 import {
   type Combiner,
   combineOutcomes,
-  useIncrementalOptimization,
+  supportsIncrementalOptimization,
 } from "./combineOutcomes";
 import { type DieOptions, expandRoll } from "./roll";
 import type { Die, Dice } from "./dice";
@@ -73,13 +73,14 @@ class DistributionBuilder {
   }
 
   protected static rollDice({
-    dice: [first, ...rest],
+    dice,
     combine,
   }: {
     dice: Dice;
     combine: Combiner;
   }): DistributionBuilder {
-    if (!first) return new DistributionBuilder([]);
+    if (dice.length === 0) return new DistributionBuilder([]);
+    const [first, ...rest] = dice;
 
     return this.rollDie({ die: first }).and(
       combine,
@@ -98,7 +99,7 @@ class DistributionBuilder {
     return builder.applySteps(steps);
   }
 
-  private applySteps(steps: Step[]) {
+  private applySteps(steps: Array<Step>) {
     return steps.reduce(
       (builder: DistributionBuilder, step: Step): DistributionBuilder => {
         switch (step.type) {
@@ -122,14 +123,10 @@ class DistributionBuilder {
     );
   }
 
-  private and(
-    combine: Combiner,
-    others: Array<DistributionBuilder>,
-  ): DistributionBuilder {
+  private and(combine: Combiner, others: Array<DistributionBuilder>): this {
     if (others.length === 0) return this;
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks -- not a React hook, just named "use..."
-    if (useIncrementalOptimization(combine) && others.length > 1) {
+    if (supportsIncrementalOptimization(combine) && others.length > 1) {
       for (const other of others) {
         this.and(combine, [other]);
       }
@@ -138,9 +135,10 @@ class DistributionBuilder {
       return this.updateData((data) =>
         [data, ...others.map((b) => b.data)]
           // get the cartesian product of all outcomes
-          .reduce((ds, d) => ds.map((os) => d.map((o) => [...os, o])).flat(), [
-            [],
-          ] as Array<OutcomeDistribution>)
+          .reduce<Array<OutcomeDistribution>>(
+            (ds, d) => ds.map((os) => d.map((o) => [...os, o])).flat(),
+            [[]],
+          )
           // get the single resulting outcome in each case
           .map((os) => ({
             ...combineOutcomes(combine, os),
@@ -201,7 +199,7 @@ class DistributionBuilder {
     })).condense();
   }
 
-  private condense(): DistributionBuilder {
+  private condense(): this {
     // this merges equivalent outcomes
     const compare = (a: Outcome, b: Outcome) =>
       a.value != b.value
@@ -212,23 +210,25 @@ class DistributionBuilder {
             ? -1
             : 1;
 
-    this.data = this.data.sort(compare).reduce((a, next) => {
-      const last = a.pop();
-      if (!last) return [next];
-      if (compare(last, next) === 0) {
-        a.push({ ...last, p: last.p + next.p });
-      } else {
-        a.push(last, next);
-      }
-      return a;
-    }, [] as OutcomeDistribution);
+    this.data = this.data
+      .sort(compare)
+      .reduce<OutcomeDistribution>((a, next) => {
+        const last = a.pop();
+        if (!last) return [next];
+        if (compare(last, next) === 0) {
+          a.push({ ...last, p: last.p + next.p });
+        } else {
+          a.push(last, next);
+        }
+        return a;
+      }, []);
 
     return this;
   }
 
   private updateData(
     update: (o: OutcomeDistribution) => OutcomeDistribution,
-  ): DistributionBuilder {
+  ): this {
     this.data = update(this.data);
     return this;
   }

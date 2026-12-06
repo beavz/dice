@@ -15,7 +15,7 @@ export function critTags(
   { criticalSuccess, criticalFailure }: CritOptions,
   defaults: CritOptions = {},
 ): Array<string> {
-  const tags: string[] = [];
+  const tags: Array<string> = [];
   if (
     criticalSuccess !== undefined &&
     criticalSuccess !== defaults.criticalSuccess

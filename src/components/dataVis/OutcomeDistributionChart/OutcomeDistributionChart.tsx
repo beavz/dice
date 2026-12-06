@@ -24,7 +24,7 @@ import styles from "./OutcomeDistributionChart.module.scss";
 type ChartRow = { value: number } & Record<string, number | undefined>;
 
 function ChartTooltip({ active, payload, label }: TooltipContentProps) {
-  if (!active || !payload?.length) return null;
+  if (!active || !payload.length) return null;
 
   const rows = payload.filter(
     (entry) => typeof entry.value === "number" && entry.value > 0,

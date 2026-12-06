@@ -6,10 +6,10 @@ import { TextField } from "@/components/core/TextField";
 
 export type Counts = Partial<Record<Die, number>>;
 
-export function getDice(counts: Counts): Die[] {
-  return DICE.flatMap((die) => Array(counts[die] ?? 0).fill(die));
+export function getDice(counts: Counts): Array<Die> {
+  return DICE.flatMap((die) => Array<Die>(counts[die] ?? 0).fill(die));
 }
-export function countsFromDice(dice: Die[]): Counts {
+export function countsFromDice(dice: Array<Die>): Counts {
   const counts: Counts = {};
   for (const die of dice) counts[die] = (counts[die] ?? 0) + 1;
   return counts;

@@ -51,6 +51,7 @@ export const damageExamples = [
     // 1d4 + 1d6 sums to 2..10 (24 combinations), shifted down by 1
     outcomeDistribution: [1, 2, 3, 4, 4, 4, 3, 2, 1].map((ways, i) => ({
       value: i + 1,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
       p: expect.closeTo(ways / 24),
       category: "roll",
     })),

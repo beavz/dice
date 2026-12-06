@@ -16,7 +16,7 @@ export function colorForIndex(index: number): string {
   );
 }
 
-export function sortCategories(categories: string[]): string[] {
+export function sortCategories(categories: Array<string>): Array<string> {
   return [...categories].sort((a, b) => {
     if (a === b) return 0;
     if (a === "none") return -1;

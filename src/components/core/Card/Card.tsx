@@ -10,7 +10,7 @@ type CardProps = {
 export function Card({ title, className, children }: CardProps) {
   return (
     <div className={className ? `${styles.card} ${className}` : styles.card}>
-      {title && <h3 className={styles.title}>{title}</h3>}
+      {title ? <h3 className={styles.title}>{title}</h3> : null}
       {children}
     </div>
   );

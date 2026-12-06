@@ -4,7 +4,7 @@ import {
   SelectField,
   type SelectFieldOption,
 } from "@/components/core/SelectField";
-import { Checkbox } from "react-aria-components";
+import { CheckboxButton, CheckboxField } from "react-aria-components";
 import {
   type Roll,
   type RollType,
@@ -36,7 +36,7 @@ function CritOptionsFields<T extends CritOptions>({
   return (
     <>
       <div className={styles.critOptionsRow}>
-        <Checkbox
+        <CheckboxField
           isSelected={value.criticalSuccess !== undefined}
           onChange={(isSelected) =>
             onChange({
@@ -44,11 +44,12 @@ function CritOptionsFields<T extends CritOptions>({
               criticalSuccess: isSelected ? 20 : undefined,
             })
           }
-          className={styles.checkbox}
         >
-          <div className={styles.checkboxBox} aria-hidden="true" />
-          Critical success on
-        </Checkbox>
+          <CheckboxButton className={styles.checkbox}>
+            <div className={styles.checkboxBox} aria-hidden="true" />
+            Critical success on
+          </CheckboxButton>
+        </CheckboxField>
         <NumberField
           ariaLabel="Critical success value"
           value={value.criticalSuccess ?? 20}
@@ -62,7 +63,7 @@ function CritOptionsFields<T extends CritOptions>({
       </div>
 
       <div className={styles.critOptionsRow}>
-        <Checkbox
+        <CheckboxField
           isSelected={value.criticalFailure !== undefined}
           onChange={(isSelected) =>
             onChange({
@@ -70,11 +71,12 @@ function CritOptionsFields<T extends CritOptions>({
               criticalFailure: isSelected ? 1 : undefined,
             })
           }
-          className={styles.checkbox}
         >
-          <div className={styles.checkboxBox} aria-hidden="true" />
-          Critical failure on
-        </Checkbox>
+          <CheckboxButton className={styles.checkbox}>
+            <div className={styles.checkboxBox} aria-hidden="true" />
+            Critical failure on
+          </CheckboxButton>
+        </CheckboxField>
         <NumberField
           ariaLabel="Critical failure value"
           value={value.criticalFailure ?? 1}
@@ -207,7 +209,7 @@ function BasicRollFields({ roll, onChange }: BasicRollFieldsProps) {
 
       {roll.args.dice && dice.length > 1 && (
         <CombineField
-          value={roll.args.combine ?? "sum"}
+          value={roll.args.combine}
           onChange={(combine) =>
             onChange({ ...roll, args: { ...roll.args, combine } } as BasicRoll)
           }
@@ -217,7 +219,7 @@ function BasicRollFields({ roll, onChange }: BasicRollFieldsProps) {
       <RollOptionsFields
         value={roll.args.options ?? {}}
         onChange={(options) =>
-          onChange({ ...roll, args: { ...roll.args, options } } as BasicRoll)
+          onChange({ ...roll, args: { ...roll.args, options } })
         }
       />
     </>
@@ -373,16 +375,17 @@ function SpellRollFields({ roll, onChange }: SpellRollFieldsProps) {
         }
       />
 
-      <Checkbox
+      <CheckboxField
         isSelected={options.saveTakesHalf ?? false}
         onChange={(saveTakesHalf) =>
           updateArgs({ options: { ...options, saveTakesHalf } })
         }
-        className={styles.checkbox}
       >
-        <div className={styles.checkboxBox} aria-hidden="true" />
-        Successful save takes half damage
-      </Checkbox>
+        <CheckboxButton className={styles.checkbox}>
+          <div className={styles.checkboxBox} aria-hidden="true" />
+          Successful save takes half damage
+        </CheckboxButton>
+      </CheckboxField>
 
       <CritOptionsFields
         value={options}
@@ -432,7 +435,7 @@ function TypeFields({ roll, onChange }: RollFieldsProps) {
   }
 }
 
-const ROLL_TYPE_OPTIONS: SelectFieldOption<Roll["type"]>[] = [
+const ROLL_TYPE_OPTIONS: Array<SelectFieldOption<Roll["type"]>> = [
   { value: "basic", label: "Basic" },
   { value: "check", label: "Check" },
   { value: "daggerheartCheck", label: "Daggerheart-style check" },

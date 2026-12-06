@@ -16,18 +16,21 @@ export const attackExamples = [
     outcomeDistribution: [
       {
         value: 0,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(12 / 20),
         category: "failure",
         success: false,
       },
       {
         value: 1,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(7 / 80),
         category: "success",
         success: true,
       },
       {
         value: 2,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 320),
         category: "critical success",
         success: true,
@@ -35,12 +38,14 @@ export const attackExamples = [
       },
       {
         value: 2,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(7 / 80),
         category: "success",
         success: true,
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(2 / 320),
         category: "critical success",
         success: true,
@@ -48,12 +53,14 @@ export const attackExamples = [
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(7 / 80),
         category: "success",
         success: true,
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(3 / 320),
         category: "critical success",
         success: true,
@@ -61,12 +68,14 @@ export const attackExamples = [
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(7 / 80),
         category: "success",
         success: true,
       },
       {
         value: 5,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(4 / 320),
         category: "critical success",
         success: true,
@@ -74,6 +83,7 @@ export const attackExamples = [
       },
       {
         value: 6,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(3 / 320),
         category: "critical success",
         success: true,
@@ -81,6 +91,7 @@ export const attackExamples = [
       },
       {
         value: 7,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(2 / 320),
         category: "critical success",
         success: true,
@@ -88,6 +99,7 @@ export const attackExamples = [
       },
       {
         value: 8,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 320),
         category: "critical success",
         success: true,
@@ -110,18 +122,21 @@ export const attackExamples = [
     outcomeDistribution: [
       {
         value: 0,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(12 / 20),
         category: "failure",
         success: false,
       },
       {
         value: 1,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(6 / 80),
         category: "success",
         success: true,
       },
       {
         value: 2,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 160),
         category: "critical success",
         success: true,
@@ -129,12 +144,14 @@ export const attackExamples = [
       },
       {
         value: 2,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(6 / 80),
         category: "success",
         success: true,
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(2 / 160),
         category: "critical success",
         success: true,
@@ -142,12 +159,14 @@ export const attackExamples = [
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(6 / 80),
         category: "success",
         success: true,
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(3 / 160),
         category: "critical success",
         success: true,
@@ -155,12 +174,14 @@ export const attackExamples = [
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(6 / 80),
         category: "success",
         success: true,
       },
       {
         value: 5,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(4 / 160),
         category: "critical success",
         success: true,
@@ -168,6 +189,7 @@ export const attackExamples = [
       },
       {
         value: 6,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(3 / 160),
         category: "critical success",
         success: true,
@@ -175,6 +197,7 @@ export const attackExamples = [
       },
       {
         value: 7,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(2 / 160),
         category: "critical success",
         success: true,
@@ -182,6 +205,7 @@ export const attackExamples = [
       },
       {
         value: 8,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 160),
         category: "critical success",
         success: true,
@@ -205,6 +229,7 @@ export const attackExamples = [
     outcomeDistribution: [
       {
         value: 0,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 20),
         category: "critical failure",
         success: false,
@@ -212,18 +237,21 @@ export const attackExamples = [
       },
       {
         value: 0,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(8 / 20),
         category: "failure",
         success: false,
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 8),
         category: "success",
         success: true,
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 320),
         category: "critical success",
         success: true,
@@ -231,12 +259,14 @@ export const attackExamples = [
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 8),
         category: "success",
         success: true,
       },
       {
         value: 5,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(2 / 320),
         category: "critical success",
         success: true,
@@ -244,12 +274,14 @@ export const attackExamples = [
       },
       {
         value: 5,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 8),
         category: "success",
         success: true,
       },
       {
         value: 6,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(3 / 320),
         category: "critical success",
         success: true,
@@ -257,12 +289,14 @@ export const attackExamples = [
       },
       {
         value: 6,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 8),
         category: "success",
         success: true,
       },
       {
         value: 7,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(4 / 320),
         category: "critical success",
         success: true,
@@ -270,6 +304,7 @@ export const attackExamples = [
       },
       {
         value: 8,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(3 / 320),
         category: "critical success",
         success: true,
@@ -277,6 +312,7 @@ export const attackExamples = [
       },
       {
         value: 9,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(2 / 320),
         category: "critical success",
         success: true,
@@ -284,6 +320,7 @@ export const attackExamples = [
       },
       {
         value: 10,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(1 / 320),
         category: "critical success",
         success: true,
@@ -307,18 +344,21 @@ export const attackExamples = [
     outcomeDistribution: [
       {
         value: 0,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(196 / 400),
         category: "failure",
         success: false,
       },
       {
         value: 1,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(165 / 1600),
         category: "success",
         success: true,
       },
       {
         value: 2,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(39 / 6400),
         category: "critical success",
         success: true,
@@ -326,12 +366,14 @@ export const attackExamples = [
       },
       {
         value: 2,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(165 / 1600),
         category: "success",
         success: true,
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo((2 * 39) / 6400),
         category: "critical success",
         success: true,
@@ -339,12 +381,14 @@ export const attackExamples = [
       },
       {
         value: 3,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(165 / 1600),
         category: "success",
         success: true,
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo((3 * 39) / 6400),
         category: "critical success",
         success: true,
@@ -352,12 +396,14 @@ export const attackExamples = [
       },
       {
         value: 4,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(165 / 1600),
         category: "success",
         success: true,
       },
       {
         value: 5,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo((4 * 39) / 6400),
         category: "critical success",
         success: true,
@@ -365,6 +411,7 @@ export const attackExamples = [
       },
       {
         value: 6,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo((3 * 39) / 6400),
         category: "critical success",
         success: true,
@@ -372,6 +419,7 @@ export const attackExamples = [
       },
       {
         value: 7,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo((2 * 39) / 6400),
         category: "critical success",
         success: true,
@@ -379,6 +427,7 @@ export const attackExamples = [
       },
       {
         value: 8,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(39 / 6400),
         category: "critical success",
         success: true,

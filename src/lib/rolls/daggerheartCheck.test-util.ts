@@ -56,6 +56,7 @@ function expectedDistribution({
       withDie
         ? {
             value,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
             p: expect.closeTo(count / total),
             category,
             success: category.startsWith("success"),
@@ -63,6 +64,7 @@ function expectedDistribution({
           }
         : {
             value,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
             p: expect.closeTo(count / total),
             category,
             success: true,

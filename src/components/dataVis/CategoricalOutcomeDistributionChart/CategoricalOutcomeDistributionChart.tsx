@@ -5,20 +5,25 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
+  Rectangle,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
-import type { TooltipContentProps } from "recharts";
+import type { BarShapeProps, TooltipContentProps } from "recharts";
 import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
 import { colorForIndex, sortCategories } from "@/app/roll";
 import { Card } from "@/components/core/Card";
 import styles from "./CategoricalOutcomeDistributionChart.module.scss";
 
+// color each bar by its position in the data
+function ColoredBar(props: BarShapeProps) {
+  return <Rectangle {...props} fill={colorForIndex(props.index)} />;
+}
+
 function OutcomeTooltip({ active, payload }: TooltipContentProps) {
-  if (!active || !payload?.length) return null;
+  if (!active || !payload.length) return null;
 
   const [entry] = payload;
   if (typeof entry.value !== "number") return null;
@@ -94,11 +99,12 @@ export function CategoricalOutcomeDistributionChart({
             content={OutcomeTooltip}
             cursor={{ fill: "var(--text-primary)", opacity: 0.06 }}
           />
-          <Bar dataKey="p" radius={[0, 4, 4, 0]} maxBarSize={20}>
-            {data.map((entry, i) => (
-              <Cell key={entry.label} fill={colorForIndex(i)} />
-            ))}
-          </Bar>
+          <Bar
+            dataKey="p"
+            radius={[0, 4, 4, 0]}
+            maxBarSize={20}
+            shape={ColoredBar}
+          />
         </BarChart>
       </ResponsiveContainer>
     </Card>

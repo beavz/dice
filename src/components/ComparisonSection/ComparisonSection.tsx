@@ -20,7 +20,7 @@ type OutcomeComparisonPoint = { label: string } & Record<
 >;
 
 type ComparisonSectionProps = {
-  rolls: RollSequence[];
+  rolls: Array<RollSequence>;
 };
 
 export function ComparisonSection({ rolls }: ComparisonSectionProps) {
@@ -41,7 +41,7 @@ export function ComparisonSection({ rolls }: ComparisonSectionProps) {
       for (const { value } of distribution) values.add(value);
     }
 
-    const data: ComparisonPoint[] = Array.from(values)
+    const data: Array<ComparisonPoint> = Array.from(values)
       .sort((a, b) => a - b)
       .map((value) => {
         const point: ComparisonPoint = { value };
@@ -61,7 +61,7 @@ export function ComparisonSection({ rolls }: ComparisonSectionProps) {
     }
     const outcomeCategories = sortCategories([...labels]);
 
-    const outcomeData: OutcomeComparisonPoint[] = outcomeCategories.map(
+    const outcomeData: Array<OutcomeComparisonPoint> = outcomeCategories.map(
       (label) => {
         const point: OutcomeComparisonPoint = { label };
         for (const { id, distribution } of series) {

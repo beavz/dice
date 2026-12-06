@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  forwardRef,
-  type KeyboardEventHandler,
-  type FocusEventHandler,
-} from "react";
+import type { FocusEventHandler, KeyboardEventHandler, Ref } from "react";
 import {
   FieldError,
   Input,
@@ -23,22 +19,21 @@ export type TextFieldProps = {
   onBlur?: FocusEventHandler<HTMLInputElement>;
   onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
   className?: string;
+  ref?: Ref<HTMLInputElement>;
 };
 
-export const TextField = forwardRef(function TextField(
-  {
-    label,
-    ariaLabel,
-    placeholder,
-    value,
-    error,
-    onChange,
-    onBlur,
-    onKeyDown,
-    className,
-  }: TextFieldProps,
-  ref: React.Ref<HTMLInputElement>,
-) {
+export function TextField({
+  label,
+  ariaLabel,
+  placeholder,
+  value,
+  error,
+  onChange,
+  onBlur,
+  onKeyDown,
+  className,
+  ref,
+}: TextFieldProps) {
   return (
     <AriaTextField
       className={className ?? styles.row}
@@ -58,4 +53,4 @@ export const TextField = forwardRef(function TextField(
       <FieldError className={styles.error}>{error}</FieldError>
     </AriaTextField>
   );
-});
+}

@@ -14,29 +14,40 @@ export function createRoll(): RollSequence {
   };
 }
 
+// pairs each roll with a stable id to use as its React key
+type RollEntry = { id: number; roll: RollSequence };
+
+let nextRollId = 0;
+function createEntry(roll: RollSequence = createRoll()): RollEntry {
+  return { id: nextRollId++, roll };
+}
+
 export default function Home() {
-  const [rolls, setRolls] = useState<RollSequence[]>([createRoll()]);
+  const [entries, setEntries] = useState(() => [createEntry()]);
+  const rolls = entries.map((entry) => entry.roll);
 
   function updateRoll(index: number, updated: RollSequence) {
-    setRolls((current) =>
-      current.map((roll, i) => (i === index ? updated : roll)),
+    setEntries((current) =>
+      current.map((entry, i) =>
+        i === index ? { ...entry, roll: updated } : entry,
+      ),
     );
   }
 
   function addRoll() {
-    setRolls((current) => [...current, createRoll()]);
+    setEntries((current) => [...current, createEntry()]);
   }
 
   function duplicateRoll(index: number) {
-    setRolls((current) => [
+    setEntries((current) => [
       ...current.slice(0, index + 1),
-      current[index],
+      createEntry(current[index].roll),
       ...current.slice(index + 1),
     ]);
   }
 
   function removeRoll(index: number) {
-    setRolls((current) => current.filter((_, i) => i !== index));
+    setEntries((current) => current.filter((_, i) => i !== index));
   }
 
   return (
@@ -46,9 +57,9 @@ export default function Home() {
         Compare the odds of different dice rolls side by side.
       </p>
 
-      {rolls.map((roll, index) => (
+      {entries.map(({ id, roll }, index) => (
         <RollSection
-          key={index}
+          key={id}
           index={index}
           roll={roll}
           onChange={(updated) => updateRoll(index, updated)}

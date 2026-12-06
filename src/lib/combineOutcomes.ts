@@ -16,7 +16,7 @@ function isIncremental(
   return fn.length === 2;
 }
 
-export function useIncrementalOptimization(c: Combiner) {
+export function supportsIncrementalOptimization(c: Combiner) {
   return isIncremental(COMBINERS[c].fn);
 }
 

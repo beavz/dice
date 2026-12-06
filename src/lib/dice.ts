@@ -11,10 +11,10 @@ export function withModifier(base: string, modifier?: number): string {
 }
 
 export function diceToString(dice: Dice, modifier?: number): string {
-  const expression = DICE.reduce((terms, die) => {
+  const expression = DICE.reduce<Array<string>>((terms, die) => {
     const count = dice.filter((d) => d === die).length;
     return count > 0 ? [...terms, `${count}d${die}`] : terms;
-  }, [] as Array<string>).join(" + ");
+  }, []).join(" + ");
 
   return withModifier(expression, modifier);
 }

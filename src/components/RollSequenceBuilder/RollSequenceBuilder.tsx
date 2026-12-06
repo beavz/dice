@@ -52,7 +52,7 @@ function AndStep({ step, onChange, onRemove }: AndStepProps) {
   );
 }
 
-const conditionOptions: SelectFieldOption<Condition>[] = [
+const conditionOptions: Array<SelectFieldOption<Condition>> = [
   { value: "success", label: "Success" },
   { value: "failure", label: "Failure" },
   { value: "criticalSuccess", label: "Critical success" },
@@ -200,8 +200,8 @@ function ZeroStep({ onRemove }: ZeroStepProps) {
 }
 
 type StepListProps = {
-  steps: Step[];
-  onChange: (steps: Step[]) => void;
+  steps: Array<Step>;
+  onChange: (steps: Array<Step>) => void;
 };
 
 function StepList({ steps, onChange }: StepListProps) {
@@ -262,7 +262,7 @@ type RollProps = {
   onChange: (rollSequence: RollSequence) => void;
 };
 
-function Roll({ rollSequence, label = "Roll", onRemove, onChange }: RollProps) {
+function Roll({ rollSequence, label, onRemove, onChange }: RollProps) {
   return (
     <>
       <Node label={label} onRemove={onRemove}>

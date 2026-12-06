@@ -82,6 +82,7 @@ export const checkExamples = [
       r === 20
         ? {
             value: 20,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
             p: expect.closeTo(39 / 400),
             category: "critical success",
             success: true,
@@ -90,12 +91,14 @@ export const checkExamples = [
         : r >= 15
           ? {
               value: r,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
               p: expect.closeTo((2 * r - 1) / 400),
               category: "success",
               success: true,
             }
           : {
               value: r,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
               p: expect.closeTo((2 * r - 1) / 400),
               category: "failure",
               success: false,
@@ -117,6 +120,7 @@ export const checkExamples = [
       r === 20
         ? {
             value: 20,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
             p: expect.closeTo(1 / 400),
             category: "critical success",
             success: true,
@@ -125,12 +129,14 @@ export const checkExamples = [
         : r >= 15
           ? {
               value: r,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
               p: expect.closeTo((41 - 2 * r) / 400),
               category: "success",
               success: true,
             }
           : {
               value: r,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
               p: expect.closeTo((41 - 2 * r) / 400),
               category: "failure",
               success: false,

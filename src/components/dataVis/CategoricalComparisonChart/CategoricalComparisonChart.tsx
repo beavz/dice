@@ -26,7 +26,7 @@ function OutcomeCompareTooltip({
   payload,
   label,
 }: TooltipContentProps) {
-  if (!active || !payload?.length) return null;
+  if (!active || !payload.length) return null;
 
   return (
     <div className={styles.tooltip}>
@@ -51,8 +51,8 @@ function OutcomeCompareTooltip({
 }
 
 type CategoricalComparisonChartProps = {
-  series: ComparisonSeries[];
-  data: OutcomeComparisonPoint[];
+  series: Array<ComparisonSeries>;
+  data: Array<OutcomeComparisonPoint>;
 };
 
 export function CategoricalComparisonChart({

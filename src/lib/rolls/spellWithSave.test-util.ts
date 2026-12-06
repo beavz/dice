@@ -82,20 +82,24 @@ export const spellWithSaveExamples = [
     outcomeDistribution: [
       {
         value: 0,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         p: expect.closeTo(0.05),
         category: "critical success",
         success: true,
         crit: true,
       },
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
       { value: 0, p: expect.closeTo(0.5), category: "success", success: true },
       ...[1, 2, 3, 4].flatMap((value) => [
         {
           value,
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
           p: expect.closeTo(0.0125),
           category: "critical failure",
           success: false,
           crit: true,
         },
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- jest matchers are typed as any
         { value, p: expect.closeTo(0.1), category: "failure", success: false },
       ]),
     ],

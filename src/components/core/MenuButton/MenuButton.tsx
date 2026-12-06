@@ -12,7 +12,7 @@ type MenuButtonItem<T extends string> = {
 
 type MenuButtonProps<T extends string> = {
   label: ReactNode;
-  items: MenuButtonItem<T>[];
+  items: Array<MenuButtonItem<T>>;
   onAction: (id: T) => void;
   variant?: ButtonVariant;
 };
