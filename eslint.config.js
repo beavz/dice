@@ -3,6 +3,7 @@ import tseslint from "typescript-eslint";
 import nextConfig from "eslint-config-next";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import eslintReact from "@eslint-react/eslint-plugin";
+import storybook from "eslint-plugin-storybook";
 import eslintConfigPrettier from "eslint-config-prettier";
 
 export default tseslint.config(
@@ -10,6 +11,7 @@ export default tseslint.config(
   tseslint.configs.strictTypeChecked,
   ...nextConfig,
   { rules: jsxA11y.flatConfigs.recommended.rules },
+  storybook.configs["flat/recommended"],
   {
     files: ["**/*.{ts,tsx}"],
     ...eslintReact.configs["recommended-type-checked"],
@@ -45,6 +47,6 @@ export default tseslint.config(
     extends: [tseslint.configs.disableTypeChecked],
   },
   {
-    ignores: ["dist/**", ".next/**", "out/**"],
+    ignores: ["dist/**", ".next/**", "out/**", "storybook-static/**"],
   },
 );

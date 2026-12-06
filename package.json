@@ -14,7 +14,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip",
-    "knip:fix": "knip --fix"
+    "knip:fix": "knip --fix",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +24,10 @@
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.30.8",
     "@eslint/js": "^9.39.5",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/addon-themes": "^11.0.2",
+    "@storybook/nextjs-vite": "^11.0.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.3",
     "@types/react": "^19.3.0",
@@ -30,13 +36,16 @@
     "eslint-config-next": "^16.3.6",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-storybook": "^11.0.2",
     "jest": "^30.5.2",
     "jest-environment-node": "^30.5.2",
     "knip": "^6.44.2",
     "prettier": "^3.9.9",
     "sass": "^1.105.0",
+    "storybook": "^11.0.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.70.1"
+    "typescript-eslint": "^8.70.1",
+    "vite": "^8.4.1"
   },
   "dependencies": {
     "next": "^16.3.6",
@@ -44,5 +53,8 @@
     "react-aria-components": "^1.21.1",
     "react-dom": "^19.3.0",
     "recharts": "^3.10.1"
+  },
+  "imports": {
+    "#.storybook/preview": "./.storybook/preview.tsx"
   }
 }
