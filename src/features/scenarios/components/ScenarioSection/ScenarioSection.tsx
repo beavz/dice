@@ -6,21 +6,21 @@ import { type RollSequence, getSequenceLabel } from "@/lib/rollSequence";
 import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
 import { Button } from "@/components/core/Button";
 import { PageSection } from "@/components/core/PageSection";
-import { CategoricalOutcomeDistributionChart } from "@/components/dataVis/CategoricalOutcomeDistributionChart";
-import { OutcomeDistributionChart } from "@/components/dataVis/OutcomeDistributionChart";
+import { CategoricalOutcomeDistributionChart } from "../CategoricalOutcomeDistributionChart";
+import { OutcomeDistributionChart } from "../OutcomeDistributionChart";
 import { CloseIcon } from "@/components/icons/CloseIcon";
 import { DiceIcon } from "@/components/icons/DiceIcon";
 import { SwordIcon } from "@/components/icons/SwordIcon";
 import { WizardHatIcon } from "@/components/icons/WizardHatIcon";
-import { RollSequenceBuilder } from "../RollSequenceBuilder";
+import { RollSequenceBuilder } from "@/features/rolls";
 import { RollTitle } from "./RollTitle";
-import styles from "./RollSection.module.scss";
+import styles from "./ScenarioSection.module.scss";
 
 function getDice(initialRoll: BasicRoll): Dice {
   return initialRoll.args.dice ?? [initialRoll.args.die];
 }
 
-type RollSectionProps = {
+type ScenarioSectionProps = {
   index: number;
   roll: RollSequence;
   onChange: (roll: RollSequence) => void;
@@ -30,7 +30,7 @@ type RollSectionProps = {
   distribution: CategorizedOutcomeDistribution;
 };
 
-export function RollSection({
+export function ScenarioSection({
   index,
   roll,
   onChange,
@@ -38,7 +38,7 @@ export function RollSection({
   onRemove,
   canRemove,
   distribution,
-}: RollSectionProps) {
+}: ScenarioSectionProps) {
   const { initialRoll } = roll;
   const activeSides =
     initialRoll.type === "basic"

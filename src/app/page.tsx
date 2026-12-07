@@ -2,11 +2,13 @@
 
 import { Button } from "@/components/core/Button";
 import { PageSection } from "@/components/core/PageSection";
-import { ComparisonChart } from "@/components/dataVis/ComparisonChart";
-import { CategoricalComparisonChart } from "@/components/dataVis/CategoricalComparisonChart";
-import { RollSection } from "@/components/features/rolls/RollSection";
+import {
+  CategoricalComparisonChart,
+  ComparisonChart,
+  ScenarioSection,
+  useScenarios,
+} from "@/features/scenarios";
 import { type RollSequence } from "@/lib/rollSequence";
-import { useScenarios } from "@/components/features/scenarios/useScenarios";
 import styles from "./page.module.scss";
 
 export default function Home() {
@@ -20,7 +22,7 @@ export default function Home() {
       </p>
 
       {scenarios.map(({ id, ...scenario }, i) => (
-        <RollSection
+        <ScenarioSection
           index={i}
           key={id}
           {...scenario}
