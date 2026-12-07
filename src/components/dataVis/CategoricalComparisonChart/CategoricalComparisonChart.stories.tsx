@@ -1,45 +1,44 @@
 import preview from "#.storybook/preview";
-import { buildComparison } from "@/components/ComparisonSection";
-import type { RollSequence } from "@/lib/rollSequence";
+import type { Roll } from "@/lib/roll";
+import { createScenario } from "@/lib/scenario";
 import { CategoricalComparisonChart } from "./CategoricalComparisonChart";
 
-// build data the same way the app's comparison section does
-function comparisonOf(initialRolls: Array<RollSequence["initialRoll"]>) {
-  const { outcomeData, series } = buildComparison(
-    initialRolls.map((initialRoll) => ({ initialRoll, steps: [] })),
-  );
-  return { data: outcomeData, series };
+function getScenarios(rolls: Array<Roll>) {
+  return rolls.map((initialRoll) => createScenario({ initialRoll, steps: [] }));
 }
 
 const meta = preview.meta({
   title: "DataVis/CategoricalComparisonChart",
   component: CategoricalComparisonChart,
-  args: comparisonOf([
-    {
-      type: "check",
-      args: { difficulty: 15, modifier: 3, options: { criticalSuccess: 20 } },
-    },
-    {
-      type: "check",
-      args: {
-        difficulty: 15,
-        modifier: 3,
-        options: { criticalSuccess: 20, has: "advantage" },
+  args: {
+    scenarios: getScenarios([
+      {
+        type: "check",
+        args: { difficulty: 15, modifier: 3, options: { criticalSuccess: 20 } },
       },
-    },
-  ]),
+      {
+        type: "check",
+        args: {
+          difficulty: 15,
+          modifier: 3,
+          options: { criticalSuccess: 20, has: "advantage" },
+        },
+      },
+    ]),
+  },
   argTypes: {
-    data: { control: false, table: { category: "Data" } },
-    series: { control: false, table: { category: "Data" } },
+    scenarios: { control: false, table: { category: "Data" } },
   },
 });
 
 export const NormalVsAdvantage = meta.story();
 
 export const ThreeChecks = meta.story({
-  args: comparisonOf([
-    { type: "check", args: { difficulty: 10, modifier: 0 } },
-    { type: "check", args: { difficulty: 15, modifier: 0 } },
-    { type: "check", args: { difficulty: 20, modifier: 0 } },
-  ]),
+  args: {
+    scenarios: getScenarios([
+      { type: "check", args: { difficulty: 10, modifier: 0 } },
+      { type: "check", args: { difficulty: 15, modifier: 0 } },
+      { type: "check", args: { difficulty: 20, modifier: 0 } },
+    ]),
+  },
 });

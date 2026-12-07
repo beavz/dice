@@ -18,7 +18,7 @@ import {
   type SpellWithSaveRoll,
   initializeRoll,
 } from "@/lib/roll";
-import { DiceField, countsFromDice, getDice } from "@/components/DiceField";
+import { DiceField, countsFromDice, getDice } from "../DiceField";
 import { NumberField } from "@/components/core/NumberField";
 import { RadioGroupField } from "@/components/core/RadioGroupField";
 import { CombineField } from "./CombineField";

@@ -28,8 +28,11 @@ may keep using their colocated `page.module.scss`-style files as before.
 
 # Storybook stories
 
-Components in `src/components/` get a colocated `ComponentName.stories.tsx`
-next to `ComponentName.tsx`. Stories use the CSF Next format: import
+Reusable components in `src/components/` (e.g. `core/`, `dataVis/`) should
+get a colocated `ComponentName.stories.tsx` next to `ComponentName.tsx`.
+Stories are recommended but not required for every component — one-off,
+feature-specific components (e.g. in `features/`) can skip them. When you do
+write a story, it uses the CSF Next format: import
 `preview` from `#.storybook/preview`, create the meta with `preview.meta()`,
 and each story with `meta.story()`. Use `fn()` from `storybook/test` for
 callback props. For controlled inputs, add a `render` that calls `useArgs()`

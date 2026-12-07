@@ -10,16 +10,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useMemo } from "react";
 import type { TooltipContentProps } from "recharts";
 import { Card } from "@/components/core/Card";
+import { colorForIndex, sortCategories } from "@/app/roll";
 import styles from "./CategoricalComparisonChart.module.scss";
-
-type OutcomeComparisonPoint = { label: string } & Record<
-  string,
-  number | string | undefined
->;
-
-type ComparisonSeries = { id: number; label: string; color: string };
+import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
 
 function OutcomeCompareTooltip({
   active,
@@ -51,14 +47,40 @@ function OutcomeCompareTooltip({
 }
 
 type CategoricalComparisonChartProps = {
-  series: Array<ComparisonSeries>;
-  data: Array<OutcomeComparisonPoint>;
+  scenarios: Array<{
+    id: string;
+    label: string;
+    distribution: CategorizedOutcomeDistribution;
+  }>;
 };
 
 export function CategoricalComparisonChart({
-  series,
-  data,
+  scenarios,
 }: CategoricalComparisonChartProps) {
+  const data = useMemo(() => {
+    const categories = sortCategories(
+      Array.from(
+        new Set(
+          scenarios.flatMap(({ distribution }) =>
+            distribution.map((o) => o.category),
+          ),
+        ),
+      ),
+    );
+
+    return categories.map((category) => ({
+      category,
+      ...Object.fromEntries(
+        scenarios.map(({ id, distribution }) => [
+          id,
+          distribution
+            .filter((o) => o.category === category)
+            .reduce((total, o) => total + o.p, 0),
+        ]),
+      ),
+    }));
+  }, [scenarios]);
+
   return (
     <Card title="Outcome likelihood" className={styles.spacing}>
       <ResponsiveContainer
@@ -85,7 +107,7 @@ export function CategoricalComparisonChart({
           />
           <YAxis
             type="category"
-            dataKey="label"
+            dataKey="category"
             tickLine={false}
             axisLine={false}
             width={110}
@@ -95,12 +117,12 @@ export function CategoricalComparisonChart({
           <Legend
             wrapperStyle={{ fontSize: 12, color: "var(--text-secondary)" }}
           />
-          {series.map(({ id, label, color }) => (
+          {scenarios.map(({ id, label }, i) => (
             <Bar
               key={id}
               dataKey={id}
               name={label}
-              fill={color}
+              fill={colorForIndex(i)}
               maxBarSize={16}
             />
           ))}

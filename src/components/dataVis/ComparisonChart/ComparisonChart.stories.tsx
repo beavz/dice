@@ -1,44 +1,45 @@
 import preview from "#.storybook/preview";
-import { buildComparison } from "@/components/ComparisonSection";
-import type { RollSequence } from "@/lib/rollSequence";
+import type { Roll } from "@/lib/roll";
+import { createScenario } from "@/lib/scenario";
 import { ComparisonChart } from "./ComparisonChart";
 
-// build data the same way the app's comparison section does
-function comparisonOf(initialRolls: Array<RollSequence["initialRoll"]>) {
-  const { data, series } = buildComparison(
-    initialRolls.map((initialRoll) => ({ initialRoll, steps: [] })),
-  );
-  return { data, series };
+function getScenarios(rolls: Array<Roll>) {
+  return rolls.map((initialRoll) => createScenario({ initialRoll, steps: [] }));
 }
 
 const meta = preview.meta({
   title: "DataVis/ComparisonChart",
   component: ComparisonChart,
-  args: comparisonOf([
-    { type: "damage", args: { dice: [6, 6] } },
-    { type: "damage", args: { dice: [12] } },
-  ]),
+  args: {
+    scenarios: getScenarios([
+      { type: "damage", args: { dice: [6, 6] } },
+      { type: "damage", args: { dice: [12] } },
+    ]),
+  },
   argTypes: {
-    data: { control: false, table: { category: "Data" } },
-    series: { control: false, table: { category: "Data" } },
+    scenarios: { control: false, table: { category: "Data" } },
   },
 });
 
 export const TwoRolls = meta.story();
 
 export const ManyRolls = meta.story({
-  args: comparisonOf([
-    { type: "damage", args: { dice: [6, 6] } },
-    { type: "damage", args: { dice: [12] } },
-    { type: "damage", args: { dice: [4, 4, 4] } },
-    { type: "damage", args: { dice: [8], modifier: 2 } },
-  ]),
+  args: {
+    scenarios: getScenarios([
+      { type: "damage", args: { dice: [6, 6] } },
+      { type: "damage", args: { dice: [12] } },
+      { type: "damage", args: { dice: [4, 4, 4] } },
+      { type: "damage", args: { dice: [8], modifier: 2 } },
+    ]),
+  },
 });
 
 // rolls covering different value ranges: each line spans only its own values
 export const DifferentRanges = meta.story({
-  args: comparisonOf([
-    { type: "damage", args: { dice: [4] } },
-    { type: "damage", args: { dice: [6, 6, 6] } },
-  ]),
+  args: {
+    scenarios: getScenarios([
+      { type: "damage", args: { dice: [4] } },
+      { type: "damage", args: { dice: [6, 6, 6] } },
+    ]),
+  },
 });

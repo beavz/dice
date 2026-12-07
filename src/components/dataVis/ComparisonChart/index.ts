@@ -1,1 +1,1 @@
-export { ComparisonChart, type ComparisonPoint } from "./ComparisonChart";
+export { ComparisonChart } from "./ComparisonChart";

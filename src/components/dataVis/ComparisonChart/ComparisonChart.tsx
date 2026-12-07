@@ -11,21 +11,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
+import { useMemo } from "react";
 import type { TooltipContentProps } from "recharts";
 import { Card } from "@/components/core/Card";
 import styles from "./ComparisonChart.module.scss";
-
-export type ComparisonPoint = { value: number } & Record<
-  string,
-  number | undefined
->;
-
-type ComparisonSeries = {
-  id: number;
-  label: string;
-  color: string;
-  expectedValue: number;
-};
+import { colorForIndex } from "@/app/roll";
 
 function ComparisonTooltip({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload.length) return null;
@@ -53,11 +44,40 @@ function ComparisonTooltip({ active, payload, label }: TooltipContentProps) {
 }
 
 type ComparisonChartProps = {
-  data: Array<ComparisonPoint>;
-  series: Array<ComparisonSeries>;
+  scenarios: Array<{
+    id: string;
+    label: string;
+    distribution: CategorizedOutcomeDistribution;
+    expectedValue: number;
+  }>;
 };
 
-export function ComparisonChart({ data, series }: ComparisonChartProps) {
+export function ComparisonChart({ scenarios }: ComparisonChartProps) {
+  const data = useMemo(() => {
+    const values = Array.from(
+      new Set(
+        scenarios.flatMap(({ distribution }) =>
+          distribution.map((o) => o.value),
+        ),
+      ),
+    ).sort((a, b) => a - b);
+
+    return values.map((value) => ({
+      value,
+      ...Object.fromEntries(
+        scenarios.map(({ id, distribution }) => {
+          const outcomes = distribution.filter((o) => o.value === value);
+          return [
+            id,
+            outcomes.length
+              ? outcomes.reduce((total, o) => total + o.p, 0)
+              : undefined,
+          ];
+        }),
+      ),
+    }));
+  }, [scenarios]);
+
   return (
     <Card>
       <ResponsiveContainer width="100%" height={320}>
@@ -91,20 +111,20 @@ export function ComparisonChart({ data, series }: ComparisonChartProps) {
             iconType="plainline"
             wrapperStyle={{ fontSize: 12, color: "var(--text-secondary)" }}
           />
-          {series.map(({ id, color, expectedValue }) => (
+          {scenarios.map(({ id, expectedValue }, i) => (
             <ReferenceLine
               key={`${id}-avg`}
               x={expectedValue}
-              stroke={color}
+              stroke={colorForIndex(i)}
               strokeDasharray="4 4"
             />
           ))}
-          {series.map(({ id, label, color }) => (
+          {scenarios.map(({ id, label }, i) => (
             <Line
               key={id}
               dataKey={id}
               name={label}
-              stroke={color}
+              stroke={colorForIndex(i)}
               strokeWidth={2}
               dot={false}
               activeDot={{ r: 4 }}
