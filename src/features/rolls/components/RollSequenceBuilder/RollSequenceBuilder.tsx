@@ -109,7 +109,7 @@ function ConditionalStep({ step, onChange }: ConditionalStepProps) {
           </div>
         </Fragment>
       ))}
-      <div className={styles.addBranch}>
+      <div>
         <Button variant="outline" onPress={addBranch}>
           + Add condition
         </Button>
