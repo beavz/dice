@@ -109,7 +109,7 @@ function ConditionalStep({ step, onChange }: ConditionalStepProps) {
           </div>
         </Fragment>
       ))}
-      <div className={styles.addBranch}>
+      <div>
         <Button variant="outline" onPress={addBranch}>
           + Add condition
         </Button>
@@ -290,7 +290,7 @@ export function RollSequenceBuilder({
   onChange,
 }: RollSequenceBuilderProps) {
   return (
-    <div className={styles.stepFlow}>
+    <div>
       <Roll label="Roll" onChange={onChange} rollSequence={rollSequence} />
     </div>
   );
