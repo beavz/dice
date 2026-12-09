@@ -19,6 +19,7 @@
     "prune:scss:fix": "node scripts/prune-scss.ts --fix",
     "prune": "npm run prune:scss; s=$?; knip && exit $s",
     "prune:fix": "npm run prune:scss:fix && knip --fix",
+    "check:scss": "node scripts/check-scss-classes.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

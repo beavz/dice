@@ -25,8 +25,7 @@
  *   node scripts/prune-scss.ts         report unused classes (exit 1 if any)
  *   node scripts/prune-scss.ts --fix   remove them and reformat with prettier
  */
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import path from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
 import postcss, {
   type AtRule,
   type ChildNode,
@@ -37,136 +36,10 @@ import postcss, {
 import scss from "postcss-scss";
 import selectorParser from "postcss-selector-parser";
 import * as prettier from "prettier";
-import ts from "typescript";
-
-const ROOT = path.resolve(import.meta.dirname, "..");
-const SOURCE_DIRS = ["src", ".storybook"];
-const ALIASES: Record<string, string> = { "@/": "src/" };
-const SKIP_DIRS = new Set(["node_modules", ".next", "dist", "out"]);
+import { findScssModuleUsage, relative } from "./lib/scssModuleUsage.ts";
 
 const fix = process.argv.includes("--fix");
-
-function walk(dir: string, out: Array<string> = []): Array<string> {
-  let entries;
-  try {
-    entries = readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return out;
-  }
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) walk(full, out);
-    } else {
-      out.push(full);
-    }
-  }
-  return out;
-}
-
-const files = SOURCE_DIRS.flatMap((dir) => walk(path.join(ROOT, dir)));
-const scssModules = files.filter((f) => f.endsWith(".module.scss"));
-const codeFiles = files.filter((f) => /\.(m?[jt]sx?)$/.test(f));
-
-// ---------------------------------------------------------------------------
-// Usage collection
-// ---------------------------------------------------------------------------
-
-type Usage = {
-  importers: Set<string>;
-  used: Set<string>;
-  /** Files that read the styles object in a way we can't follow. */
-  dynamic: Set<string>;
-};
-
-const usage = new Map<string, Usage>(
-  scssModules.map((f) => [
-    f,
-    { importers: new Set(), used: new Set(), dynamic: new Set() },
-  ]),
-);
-
-function resolveSpecifier(from: string, spec: string): string | undefined {
-  for (const [prefix, target] of Object.entries(ALIASES)) {
-    if (spec.startsWith(prefix)) {
-      return path.join(ROOT, target, spec.slice(prefix.length));
-    }
-  }
-  if (spec.startsWith(".")) return path.resolve(path.dirname(from), spec);
-  return undefined;
-}
-
-function relative(file: string) {
-  return path.relative(ROOT, file);
-}
-
-for (const file of codeFiles) {
-  const text = readFileSync(file, "utf8");
-  if (!text.includes(".module.scss")) continue;
-  const source = ts.createSourceFile(
-    file,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
-  );
-
-  // Local identifier bound to a module's default/namespace import → module.
-  const bindings = new Map<string, Usage>();
-
-  for (const stmt of source.statements) {
-    if (
-      !ts.isImportDeclaration(stmt) ||
-      !ts.isStringLiteral(stmt.moduleSpecifier)
-    ) {
-      continue;
-    }
-    const resolved = resolveSpecifier(file, stmt.moduleSpecifier.text);
-    const entry = resolved && usage.get(resolved);
-    if (!entry) continue;
-    entry.importers.add(file);
-    const clause = stmt.importClause;
-    if (!clause) continue;
-    if (clause.name) bindings.set(clause.name.text, entry);
-    const named = clause.namedBindings;
-    if (named && ts.isNamespaceImport(named)) {
-      bindings.set(named.name.text, entry);
-    } else if (named) {
-      for (const el of named.elements) {
-        const imported = (el.propertyName ?? el.name).text;
-        if (imported === "default") bindings.set(el.name.text, entry);
-        else entry.used.add(imported);
-      }
-    }
-  }
-
-  if (bindings.size === 0) continue;
-
-  const visit = (node: ts.Node) => {
-    if (ts.isImportDeclaration(node)) return;
-    const entry = ts.isIdentifier(node) ? bindings.get(node.text) : undefined;
-    if (entry) {
-      const parent = node.parent;
-      if (ts.isPropertyAccessExpression(parent) && parent.expression === node) {
-        entry.used.add(parent.name.text);
-      } else if (
-        ts.isElementAccessExpression(parent) &&
-        parent.expression === node &&
-        ts.isStringLiteralLike(parent.argumentExpression)
-      ) {
-        entry.used.add(parent.argumentExpression.text);
-      } else if (
-        // `foo.styles` / `{ styles: x }` — a different `styles`.
-        !(ts.isPropertyAccessExpression(parent) && parent.name === node) &&
-        !(ts.isPropertyAssignment(parent) && parent.name === node)
-      ) {
-        entry.dynamic.add(file);
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
-}
+const usage = findScssModuleUsage();
 
 // ---------------------------------------------------------------------------
 // Selector analysis
@@ -269,9 +142,7 @@ type Finding = {
 const findings: Array<Finding> = [];
 const skipped: Array<string> = [];
 
-for (const file of scssModules) {
-  const entry = usage.get(file);
-  if (!entry) continue;
+for (const [file, entry] of usage) {
   if (entry.importers.size === 0) {
     skipped.push(`${relative(file)}: not imported anywhere (see knip)`);
     continue;
@@ -285,10 +156,11 @@ for (const file of scssModules) {
   const text = readFileSync(file, "utf8");
   const root = postcss().process(text, { syntax: scss }).root;
 
+  const composed = new Set<string>();
   // `composes: a b;` makes those classes used whenever the composer is.
   root.walkDecls("composes", (decl) => {
     const [names] = decl.value.split(/\s+from\s+/);
-    for (const name of names.split(/\s+/)) entry.used.add(name);
+    for (const name of names.split(/\s+/)) composed.add(name);
   });
 
   const defined = new Set<string>();
@@ -297,7 +169,9 @@ for (const file of scssModules) {
       for (const c of requiredClasses(s) ?? []) defined.add(c);
     }
   });
-  const unusedClasses = [...defined].filter((c) => !entry.used.has(c)).sort();
+  const unusedClasses = [...defined]
+    .filter((c) => !entry.used.has(c) && !composed.has(c))
+    .sort();
   if (unusedClasses.length === 0) continue;
   const unused = new Set(unusedClasses);
 
