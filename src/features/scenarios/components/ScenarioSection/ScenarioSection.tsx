@@ -1,44 +1,44 @@
 "use client";
 
-import { useMemo } from "react";
 import { DICE, type Dice } from "@/lib/dice";
 import { type BasicRoll } from "@/lib/roll";
 import { type RollSequence, getSequenceLabel } from "@/lib/rollSequence";
-import { getOutcomeDistribution } from "@/lib/outcomeDistribution";
+import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
 import { Button } from "@/components/core/Button";
 import { PageSection } from "@/components/core/PageSection";
-import { CategoricalOutcomeDistributionChart } from "@/components/dataVis/CategoricalOutcomeDistributionChart";
-import { OutcomeDistributionChart } from "@/components/dataVis/OutcomeDistributionChart";
+import { CategoricalOutcomeDistributionChart } from "../CategoricalOutcomeDistributionChart";
+import { OutcomeDistributionChart } from "../OutcomeDistributionChart";
 import { CloseIcon } from "@/components/icons/CloseIcon";
 import { DiceIcon } from "@/components/icons/DiceIcon";
 import { SwordIcon } from "@/components/icons/SwordIcon";
 import { WizardHatIcon } from "@/components/icons/WizardHatIcon";
-import { RollSequenceBuilder } from "@/components/RollSequenceBuilder";
+import { RollSequenceBuilder } from "@/features/rolls";
 import { RollTitle } from "./RollTitle";
-import styles from "./RollSection.module.scss";
+import styles from "./ScenarioSection.module.scss";
 
 function getDice(initialRoll: BasicRoll): Dice {
   return initialRoll.args.dice ?? [initialRoll.args.die];
 }
 
-type RollSectionProps = {
+type ScenarioSectionProps = {
   index: number;
   roll: RollSequence;
   onChange: (roll: RollSequence) => void;
   onDuplicate: () => void;
   onRemove: () => void;
   canRemove: boolean;
+  distribution: CategorizedOutcomeDistribution;
 };
 
-export function RollSection({
+export function ScenarioSection({
   index,
   roll,
   onChange,
   onDuplicate,
   onRemove,
   canRemove,
-}: RollSectionProps) {
-  const distribution = useMemo(() => getOutcomeDistribution(roll), [roll]);
+  distribution,
+}: ScenarioSectionProps) {
   const { initialRoll } = roll;
   const activeSides =
     initialRoll.type === "basic"

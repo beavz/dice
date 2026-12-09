@@ -17,7 +17,7 @@ import {
   type CategorizedOutcomeDistribution,
 } from "@/lib/outcomeDistribution";
 import type { TooltipContentProps } from "recharts";
-import { colorForIndex, sortCategories } from "@/app/roll";
+import { colorForIndex, sortCategories } from "../../utils";
 import { Card } from "@/components/core/Card";
 import styles from "./OutcomeDistributionChart.module.scss";
 

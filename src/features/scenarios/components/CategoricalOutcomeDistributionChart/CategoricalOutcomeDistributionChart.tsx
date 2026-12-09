@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import type { BarShapeProps, TooltipContentProps } from "recharts";
 import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
-import { colorForIndex, sortCategories } from "@/app/roll";
+import { colorForIndex, sortCategories } from "../../utils";
 import { Card } from "@/components/core/Card";
 import styles from "./CategoricalOutcomeDistributionChart.module.scss";
 

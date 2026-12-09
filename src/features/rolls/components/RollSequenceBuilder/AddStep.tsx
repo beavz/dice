@@ -11,29 +11,7 @@ type AddStepProps = {
 
 export function AddStep({ onSelect }: AddStepProps) {
   function addStep(type: Step["type"]) {
-    const step: Step =
-      type === "modify"
-        ? { type: "modify", modifier: 1 }
-        : type === "against"
-          ? { type: "against", difficulty: 15 }
-          : type === "threshold"
-            ? { type: "threshold", threshold: 10 }
-            : type === "conditional"
-              ? {
-                  type: "conditional",
-                  if: [{ condition: "success", steps: [] }],
-                  else: [],
-                }
-              : {
-                  type: "and",
-                  combine: "sum",
-                  roll: {
-                    initialRoll: initializeRoll("basic"),
-                    steps: [],
-                  },
-                };
-
-    onSelect(step);
+    onSelect(initializeStep(type));
   }
 
   return (
@@ -51,4 +29,32 @@ export function AddStep({ onSelect }: AddStepProps) {
       />
     </div>
   );
+}
+
+function initializeStep(type: Step["type"]): Step {
+  switch (type) {
+    case "modify":
+      return { type: "modify", modifier: 1 };
+    case "against":
+      return { type: "against", difficulty: 15 };
+    case "threshold":
+      return { type: "threshold", threshold: 10 };
+    case "zero":
+      return { type: "zero" };
+    case "conditional":
+      return {
+        type: "conditional",
+        if: [{ condition: "success", steps: [] }],
+        else: [],
+      };
+    case "and":
+      return {
+        type: "and",
+        combine: "sum",
+        roll: {
+          initialRoll: initializeRoll("basic"),
+          steps: [],
+        },
+      };
+  }
 }

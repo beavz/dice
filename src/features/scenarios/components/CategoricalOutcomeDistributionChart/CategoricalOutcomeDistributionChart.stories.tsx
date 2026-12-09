@@ -11,7 +11,7 @@ function distributionOf(initialRoll: RollSequence["initialRoll"]) {
 // the chart renders nothing for a roll with only one outcome category,
 // so every story uses a roll with successes and failures
 const meta = preview.meta({
-  title: "DataVis/CategoricalOutcomeDistributionChart",
+  title: "Features/Scenarios/CategoricalOutcomeDistributionChart",
   component: CategoricalOutcomeDistributionChart,
   args: {
     distribution: distributionOf({
