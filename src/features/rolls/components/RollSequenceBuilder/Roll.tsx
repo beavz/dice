@@ -22,7 +22,8 @@ import { DiceField, countsFromDice, getDice } from "../DiceField";
 import { NumberField } from "@/components/core/NumberField";
 import { RadioGroupField } from "@/components/core/RadioGroupField";
 import { CombineField } from "./CombineField";
-import styles from "./RollFields.module.scss";
+import { Node } from "./Node";
+import styles from "./Roll.module.scss";
 
 type CritOptionsFieldsProps<T extends CritOptions> = {
   value: T;
@@ -413,12 +414,14 @@ function DamageRollFields({ roll, onChange }: DamageRollFieldsProps) {
   );
 }
 
-type RollFieldsProps = {
+type RollProps = {
   roll: Roll;
   onChange: (roll: Roll) => void;
+  onRemove?: () => void;
+  label?: string;
 };
 
-function TypeFields({ roll, onChange }: RollFieldsProps) {
+function TypeFields({ roll, onChange }: RollProps) {
   switch (roll.type) {
     case "basic":
       return <BasicRollFields roll={roll} onChange={onChange} />;
@@ -444,9 +447,9 @@ const ROLL_TYPE_OPTIONS: Array<SelectFieldOption<Roll["type"]>> = [
   { value: "damage", label: "Damage roll" },
 ];
 
-export function RollFields({ roll, onChange }: RollFieldsProps) {
+export function Roll({ roll, onChange, label, onRemove }: RollProps) {
   return (
-    <>
+    <Node label={label ?? "Roll"} onRemove={onRemove}>
       <SelectField
         label="Roll type"
         value={roll.type}
@@ -454,7 +457,7 @@ export function RollFields({ roll, onChange }: RollFieldsProps) {
         options={ROLL_TYPE_OPTIONS}
       />
       <TypeFields roll={roll} onChange={onChange} />
-    </>
+    </Node>
   );
 }
 

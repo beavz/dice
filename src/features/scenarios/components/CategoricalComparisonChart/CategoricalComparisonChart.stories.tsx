@@ -8,7 +8,7 @@ function getScenarios(rolls: Array<Roll>) {
 }
 
 const meta = preview.meta({
-  title: "DataVis/CategoricalComparisonChart",
+  title: "Features/Scenarios/CategoricalComparisonChart",
   component: CategoricalComparisonChart,
   args: {
     scenarios: getScenarios([
