@@ -16,7 +16,7 @@ import { useMemo } from "react";
 import type { TooltipContentProps } from "recharts";
 import { Card } from "@/components/core/Card";
 import styles from "./ComparisonChart.module.scss";
-import { colorForIndex } from "@/app/roll";
+import { colorForIndex } from "../../utils";
 
 function ComparisonTooltip({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload.length) return null;

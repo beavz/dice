@@ -13,7 +13,7 @@ import {
 import { useMemo } from "react";
 import type { TooltipContentProps } from "recharts";
 import { Card } from "@/components/core/Card";
-import { colorForIndex, sortCategories } from "@/app/roll";
+import { colorForIndex, sortCategories } from "../../utils";
 import styles from "./CategoricalComparisonChart.module.scss";
 import { type CategorizedOutcomeDistribution } from "@/lib/outcomeDistribution";
 
