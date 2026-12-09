@@ -9,7 +9,7 @@ function distributionOf(initialRoll: RollSequence["initialRoll"]) {
 }
 
 const meta = preview.meta({
-  title: "DataVis/OutcomeDistributionChart",
+  title: "Features/Scenarios/OutcomeDistributionChart",
   component: OutcomeDistributionChart,
   args: {
     distribution: distributionOf({ type: "basic", args: { die: 20 } }),

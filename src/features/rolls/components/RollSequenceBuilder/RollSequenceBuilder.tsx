@@ -21,7 +21,7 @@ import { NumberField } from "@/components/core/NumberField";
 import { AddStep } from "./AddStep";
 import { CombineField } from "./CombineField";
 import { Node } from "./Node";
-import { RollFields } from "./RollFields";
+import { Roll } from "./Roll";
 import styles from "./RollSequenceBuilder.module.scss";
 
 type AndStepProps = {
@@ -34,10 +34,10 @@ function AndStep({ step, onChange, onRemove }: AndStepProps) {
   return (
     <>
       <div className={styles.andBranch}>
-        <Roll
+        <RollSequenceBuilder
           label="Also roll..."
           rollSequence={step.roll}
-          onChange={(block) => onChange({ ...step, ...block })}
+          onChange={(roll) => onChange({ ...step, roll })}
           onRemove={onRemove}
         />
       </div>
@@ -240,58 +240,48 @@ type StepNodeProps = {
 };
 
 function StepNode({ step, ...rest }: StepNodeProps) {
-  return step.type === "and" ? (
-    <AndStep step={step} {...rest} />
-  ) : step.type === "modify" ? (
-    <ModifyStep step={step} {...rest} />
-  ) : step.type === "against" ? (
-    <AgainstStep step={step} {...rest} />
-  ) : step.type === "threshold" ? (
-    <ThresholdStep step={step} {...rest} />
-  ) : step.type === "zero" ? (
-    <ZeroStep step={step} {...rest} />
-  ) : (
-    <ConditionalStep step={step} {...rest} />
-  );
+  switch (step.type) {
+    case "and":
+      return <AndStep step={step} {...rest} />;
+    case "conditional":
+      return <ConditionalStep step={step} {...rest} />;
+    case "modify":
+      return <ModifyStep step={step} {...rest} />;
+    case "against":
+      return <AgainstStep step={step} {...rest} />;
+    case "threshold":
+      return <ThresholdStep step={step} {...rest} />;
+    case "zero":
+      return <ZeroStep step={step} {...rest} />;
+  }
 }
 
-type RollProps = {
+export type RollSequenceBuilderProps = {
   rollSequence: RollSequence;
-  label: string;
+  label?: string;
   onRemove?: () => void;
   onChange: (rollSequence: RollSequence) => void;
 };
 
-function Roll({ rollSequence, label, onRemove, onChange }: RollProps) {
+export function RollSequenceBuilder({
+  rollSequence,
+  label,
+  onRemove,
+  onChange,
+}: RollSequenceBuilderProps) {
   return (
     <>
-      <Node label={label} onRemove={onRemove}>
-        <RollFields
-          roll={rollSequence.initialRoll}
-          onChange={(initialRoll) => onChange({ ...rollSequence, initialRoll })}
-        />
-      </Node>
+      <Roll
+        label={label ?? "Roll"}
+        onRemove={onRemove}
+        roll={rollSequence.initialRoll}
+        onChange={(initialRoll) => onChange({ ...rollSequence, initialRoll })}
+      />
 
       <StepList
         steps={rollSequence.steps}
         onChange={(steps) => onChange({ ...rollSequence, steps })}
       />
     </>
-  );
-}
-
-export type RollSequenceBuilderProps = {
-  rollSequence: RollSequence;
-  onChange: (roll: RollSequence) => void;
-};
-
-export function RollSequenceBuilder({
-  rollSequence,
-  onChange,
-}: RollSequenceBuilderProps) {
-  return (
-    <div>
-      <Roll label="Roll" onChange={onChange} rollSequence={rollSequence} />
-    </div>
   );
 }
